@@ -12,6 +12,7 @@ import {
   aiIndexSource,
   aiCost,
   aiHealth,
+  aiWork,
   aiFamilies,
   aiProgress,
   aiHalluc,
@@ -43,27 +44,30 @@ const sx = (usd: number) => PL + ((Math.log10(usd) - Math.log10(0.4)) / (Math.lo
 const sy = (n: number) => PT + ((70 - n) / 40) * (SH - PT - PB);
 const scoreOf = (m: string) => aiIndex.find(([name]) => name === m)?.[2] ?? 0;
 // 同樣的錢裡分數最高的那幾個（由便宜到貴，分數一路往上）。
-const pareto = ["DeepSeek V4.1 Flash", "GPT-6.2 Sol", "GPT-6.2 Astra", "Claude Fable 5.2"];
+const pareto = ["DeepSeek V4.1 Flash", "GPT-6.2 Sol", "Gemini Helium", "Gemini 4 Neon", "GPT-6.3 Astra", "Claude Opus 5.6"];
 // 標籤位置：[dx, dy, 對齊]
 const labelAt: Record<string, [number, number, "start" | "end" | "middle"]> = {
-  "Claude Fable 5.2": [-12, -10, "end"],
-  "GPT-6.2 Astra": [-12, -10, "end"],
-  "Gemini 4 Neon": [-8, 30, "end"],
-  "Claude Opus 5.5": [12, 6, "start"],
+  "Claude Opus 5.6": [-12, -10, "end"],
+  "Claude Fable 5.2": [14, -16, "end"],
+  "GPT-6.3 Astra": [-12, -10, "end"],
+  "Gemini 4 Neon": [-14, 5, "end"],
+  "Claude Sonnet 5.6": [14, 10, "start"],
+  "Gemini 4 Carbon": [14, 6, "start"],
+  "Gemini Helium": [0, 30, "middle"],
   "GPT-6.2 Sol": [0, -16, "middle"],
   "Kimi K3.1 Pro": [-12, -6, "end"],
-  "Qwen4 Max": [-12, 14, "end"],
+  "Qwen4 Max": [-12, 5, "end"],
   "Muse Wonder": [12, 5, "start"],
   "Grok 4.7": [12, 5, "start"],
-  "DeepSeek V4.1 Flash": [12, 5, "start"],
-  "GLM-5.3": [12, 5, "start"],
+  "DeepSeek V4.1 Flash": [0, 30, "middle"],
+  "GLM-5.4": [12, 8, "start"],
 };
 const ticksX = [0.5, 1, 2, 5, 10, 20];
 const ticksY = [30, 40, 50, 60, 70];
 
-// 三家能力指數隨時間：x 是距 2022-11 的月數（0–48），y 是指數（75–375）。
+// 三家能力指數隨時間：x 是距 2022-11 的月數（0–49），y 是指數（75–375）。
 const PW = 1000, PH = 430, QL = 60, QR = 30, QT = 15, QB = 50;
-const px = (m: number) => QL + (m / 48) * (PW - QL - QR);
+const px = (m: number) => QL + (m / 49) * (PW - QL - QR);
 const py = (v: number) => QT + ((375 - v) / 300) * (PH - QT - QB);
 const stepPath = (pts: [number, number][]) =>
   pts.map(([m, v], i) => (i === 0 ? `M${px(m)},${py(v)}` : `H${px(m)}V${py(v)}`)).join("");
@@ -163,7 +167,7 @@ const yearTicks: [number, string][] = [[2, "2023"], [14, "2024"], [26, "2025"], 
     <section class="panel">
       <div class="inner wide">
         <h2>三家輪流領先，現在幾乎並列</h2>
-        <p class="asof">三家最強模型的能力指數，2022 年 11 月到 2026 年 11 月，越上越強</p>
+        <p class="asof">三家最強模型的能力指數，2022 年 11 月到 2026 年 12 月，越上越強</p>
         <svg class="scatter progress" viewBox={`0 0 ${PW} ${PH}`} role="img" aria-label="OpenAI、Anthropic、Google 能力指數隨時間的變化">
           {[100, 150, 200, 250, 300, 350].map((t) => (
             <g>
@@ -192,7 +196,7 @@ const yearTicks: [number, string][] = [[2, "2023"], [14, "2024"], [26, "2025"], 
           ))}
         </svg>
         <p class="take">以前 OpenAI 領先；現在三家幾乎並列，第一名幾週就換人。</p>
-        <p class="src">依 Artificial Analysis Progress Index v1（各家最強的推理強度）的圖描繪，數值是約略值。</p>
+        <p class="src">依 Artificial Analysis Progress Index v1（各家最強的推理強度）的圖描繪，數值是約略值；2026 年 10 月以後是 {aiLandscapeAsOf}新讀的。</p>
       </div>
     </section>
 
@@ -207,7 +211,7 @@ const yearTicks: [number, string][] = [[2, "2023"], [14, "2024"], [26, "2025"], 
               <button type="button" class="on" data-think="hi">想最久</button>
               <span class="asof-in">　長條是綜合分數，深色是想久一點多出來的</span>
             </p>
-            <ul class="fam2">
+            <ul class:list={["fam2", { dense: f.models.length > 3 }]}>
               {f.models.map((m) => (
                 <li class:list={{ free: m.free }}>
                   <span class="who2">
@@ -254,12 +258,13 @@ const yearTicks: [number, string][] = [[2, "2023"], [14, "2024"], [26, "2025"], 
           換一份考卷：
           <button type="button" class="on" data-rank="overall">綜合</button>
           <button type="button" data-rank="health">醫療</button>
+          <button type="button" data-rank="work">工作</button>
           <span class="asof-in">　查詢日期：{aiLandscapeAsOf}</span>
         </p>
         <ol class="hbars" aria-label="綜合考試分數" data-rank-list>
           {
             aiIndex.map(([model, who, n, tag]) => (
-              <li class:list={[tag]} title={`${who} ${model}：${n} 分`} data-overall={n} data-health={aiHealth.find(([m]) => m === model)?.[2] ?? 0}>
+              <li class:list={[tag]} title={`${who} ${model}：${n} 分`} data-overall={n} data-health={aiHealth.find(([m]) => m === model)?.[2] ?? 0} data-work={aiWork.find(([m]) => m === model)?.[2] ?? 0}>
                 <span class="name">
                   <small>{who}</small>
                   {model}
@@ -275,14 +280,14 @@ const yearTicks: [number, string][] = [[2, "2023"], [14, "2024"], [26, "2025"], 
           }
         </ol>
         <p class="src">
-          按「醫療」看排名怎麼變。資料：<a href={aiIndexSource.url} lang="en">artificialanalysis.ai</a> 綜合分數與 Healthcare &amp; Medical Index。只量考題答得多好，不量它在你的專業上會不會講錯。
+          按「醫療」「工作」看排名怎麼變。資料：<a href={aiIndexSource.url} lang="en">artificialanalysis.ai</a> 綜合分數、Healthcare &amp; Medical Index、Strategy &amp; Ops Index（行政、營運、資料整理）。只量考題答得多好，不量它在你的專業上會不會講錯。
         </p>
       </div>
     </section>
 
     <section class="panel">
       <div class="inner wide">
-        <h2>分數高的，也比較貴</h2>
+        <h2>最貴的，不一定最強</h2>
         <p class="asof">橫軸：做一題的平均成本（美元，越右越貴）　縱軸：綜合考試分數（越上越好）</p>
         <svg class="scatter" viewBox={`0 0 ${SW} ${SH}`} role="img" aria-label="綜合分數和每題成本的散點圖">
           {ticksY.map((t) => (
@@ -313,7 +318,7 @@ const yearTicks: [number, string][] = [[2, "2023"], [14, "2024"], [26, "2025"], 
         <p class="budget" data-budget>
           每題預算
           <input type="range" min="0" max="100" value="100" step="1" aria-label="每題預算" data-budget-range />
-          <b data-budget-out>$30</b>
+          <b data-budget-out>$40</b>
           <span data-budget-best></span>
         </p>
         <p class="take">拉一下預算：同樣的錢，能買到的最高分是哪一個？</p>
@@ -818,7 +823,7 @@ const yearTicks: [number, string][] = [[2, "2023"], [14, "2024"], [26, "2025"], 
       }
     });
     // ───── 互動元件 ─────
-    // 換考卷：綜合／醫療，長條重新排序
+    // 換考卷：綜合／醫療／工作，長條重新排序
     root.querySelectorAll<HTMLElement>("[data-rank-switch]").forEach((sw) => {
       const list = sw.parentElement!.querySelector<HTMLElement>("[data-rank-list]")!;
       const items = [...list.children] as HTMLElement[];
@@ -858,14 +863,14 @@ const yearTicks: [number, string][] = [[2, "2023"], [14, "2024"], [26, "2025"], 
         }),
       );
     });
-    // 預算滑桿：0–100 對應 0.5 到 30 美元（對數）
+    // 預算滑桿：0–100 對應 0.5 到 40 美元（對數）
     root.querySelectorAll<HTMLElement>("[data-budget]").forEach((box) => {
       const range = box.querySelector<HTMLInputElement>("[data-budget-range]")!;
       const out = box.querySelector<HTMLElement>("[data-budget-out]")!;
       const best = box.querySelector<HTMLElement>("[data-budget-best]")!;
       const pts = [...box.parentElement!.querySelectorAll<SVGGElement>(".pt")];
       const update = () => {
-        const usd = Math.pow(10, Math.log10(0.5) + (Number(range.value) / 100) * (Math.log10(30) - Math.log10(0.5)));
+        const usd = Math.pow(10, Math.log10(0.5) + (Number(range.value) / 100) * (Math.log10(40) - Math.log10(0.5)));
         out.textContent = `$${usd < 2 ? usd.toFixed(2) : usd.toFixed(0)}`;
         let top: SVGGElement | null = null;
         pts.forEach((g) => {
@@ -1506,6 +1511,24 @@ const yearTicks: [number, string][] = [[2, "2023"], [14, "2024"], [26, "2025"], 
     gap: 0.8em;
     align-items: center;
   }
+  /* 四個模型的家族：桌機投影時排緊一點，1280×720 才放得下 */
+  @media (min-width: 801px) {
+    .fam2.dense {
+      margin: 0.3em 0;
+      gap: 0.25em;
+      font-size: clamp(0.9rem, min(1.4vw, 2.2vh), 1.5rem);
+    }
+    .fam2.dense .who2 {
+      line-height: 1.15;
+    }
+    .fam2.dense ~ .mini {
+      gap: 0.15em;
+      line-height: 1.3;
+    }
+    .fam2.dense ~ .sub2 {
+      margin-top: 0.3em;
+    }
+  }
   .who2 {
     display: grid;
     line-height: 1.25;
@@ -1610,6 +1633,33 @@ const yearTicks: [number, string][] = [[2, "2023"], [14, "2024"], [26, "2025"], 
     color: var(--muted);
     font-variant-numeric: tabular-nums;
     font-size: 0.9em;
+  }
+  /* 手機直式：名稱自己一行，長條放下面，才不會互相蓋住 */
+  @media (max-width: 800px) {
+    .hbars li {
+      grid-template-columns: 1fr 2.4em;
+      gap: 0.1em 0.6em;
+    }
+    .hbars .name {
+      grid-column: 1 / -1;
+      text-align: left;
+    }
+    .hbars .track {
+      height: 0.7em;
+    }
+    .hbars {
+      gap: 0.45em;
+    }
+    .mini li {
+      grid-template-columns: 1fr 5.5em;
+      gap: 0 0.5em;
+    }
+    .mini .mn {
+      grid-column: 1 / -1;
+    }
+    .mini .mv {
+      white-space: nowrap;
+    }
   }
   /* ───── 互動元件 ───── */
   .switch {

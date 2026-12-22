@@ -1,0 +1,219 @@
+---
+import Base from "../../../../layouts/Base.astro";
+import {
+  aiBoardQuestions,
+  aiFamilies,
+  aiHalluc,
+  aiHealth,
+  aiIndex,
+  aiIndexSource,
+  aiLandscapeAsOf,
+  aiWork,
+} from "../../../../data/ai-models";
+import { url } from "../../../../lib/url";
+
+// 這一頁的名次和分數都從 ai-models.ts 算出來，換資料時不用改這裡。
+type Row = [string, string, number, unknown];
+const topOf = (rows: Row[]) => [...rows].sort((a, b) => b[2] - a[2])[0];
+const lists = [
+  { key: "overall", tab: "綜合", rows: aiIndex as Row[], what: "寫程式、查資料、推理、辦公室工作混在一起考。" },
+  { key: "health", tab: "醫療", rows: aiHealth as Row[], what: "醫學知識、長病歷整理、文書，還有不會時會不會老實說。" },
+  { key: "work", tab: "工作", rows: aiWork as Row[], what: "行政、營運、客服、整理資料、做報告這類辦公室工作。" },
+].map((l) => ({ ...l, top: topOf(l.rows) }));
+const scoreIn = (rows: Row[], model: string) => rows.find(([m]) => m === model)?.[2] ?? 0;
+
+// 免費版和付費版：各取分數最高的一個
+const gap = aiFamilies.map((f) => {
+  const best = (free: boolean) => f.models.filter((m) => !!m.free === free).sort((a, b) => b.hi - a.hi)[0];
+  return { who: f.who, free: best(true), paid: best(false) };
+});
+const honest = [...aiHalluc].sort((a, b) => a[3] - b[3]);
+---
+
+<Base title="先備知識：現在哪個 AI 最強" current="ai" description="上課前或開始做事前先看：現在有哪些 AI、哪個分數最高、免費版差多少、排行榜怎麼看。">
+  <main class="pre">
+    <section class="pre-top">
+      <div class="wrap">
+        <h1>現在哪個 AI 最強</h1>
+        <p class="sub">上課前、動手做事前，先花三分鐘看這一頁。</p>
+        <p class="asof">查詢日期：{aiLandscapeAsOf}。這種排名幾週就會變。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>先說結論</h2>
+        <ul class="answers">
+          {
+            lists.map((l) => (
+              <li>
+                <span>{l.tab}第一名</span>
+                <b>{l.top[0]}</b>
+                <small>{l.top[1]}，{l.top[2]} 分</small>
+              </li>
+            ))
+          }
+        </ul>
+        <p>分數最高，不代表最適合你。先選你拿得到、學校或醫院允許用的那一個，再學會檢查它的答案。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>四個詞先弄懂</h2>
+        <dl class="terms">
+          <div><dt>產品和模型</dt><dd>ChatGPT、Claude、Gemini 是你打開的產品。{aiFamilies.map((f) => f.models[0].name).join("、")} 是裡面真正在回答的模型。同一個產品裡有好幾個模型，能力差很多。</dd></div>
+          <div><dt>綜合分數</dt><dd>拿同一批考題考每個模型，再合成一個分數。越高越會考試。</dd></div>
+          <div><dt>想久一點</dt><dd>有些產品可以選「思考」或推理強度。想得久，通常答得比較好，也比較慢。這一頁列的都是想最久的分數。</dd></div>
+          <div><dt>硬答</dt><dd>它不知道，卻沒有說不知道，直接給你一個錯的答案。語氣通常一樣肯定。</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap" data-rank>
+        <h2>排行榜：換一份考卷，名次就會變</h2>
+        <p class="tabs" role="group" aria-label="選考卷">
+          {lists.map((l, i) => <button type="button" data-key={l.key} data-what={l.what} aria-pressed={i === 0 ? "true" : "false"}>{l.tab}</button>)}
+        </p>
+        <p class="what" data-what-out aria-live="polite">{lists[0].what}</p>
+        <ol class="rank">
+          {
+            aiIndex.map(([model, who, n, tag]) => (
+              <li data-overall={n} data-health={scoreIn(aiHealth, model)} data-work={scoreIn(aiWork, model)}>
+                <span class="name">
+                  {model} <small>{who}</small>
+                  {tag === "open" && <em>可以自己下載</em>}
+                </span>
+                <span class="track"><i style={`width:${(n / lists[0].top[2]) * 100}%`} /></span>
+                <b>{n}</b>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>免費版和付費版，差多少</h2>
+        <table>
+          <thead><tr><th scope="col">公司</th><th scope="col">免費版用得到的</th><th scope="col">付費版最高分的</th></tr></thead>
+          <tbody>
+            {
+              gap.map((g) => (
+                <tr>
+                  <th scope="row">{g.who}</th>
+                  <td>{g.free.name}<b>{g.free.hi} 分</b></td>
+                  <td>{g.paid.name}<b>{g.paid.hi} 分</b></td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        <p class="note">免費版有用量上限，也不一定每次都用到表上這個模型、不一定能想到最久，所以實際表現會比表上低。以各家官方方案頁為準。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>不會的時候，誰比較會老實說</h2>
+        <p>下面是「沒答對的題目裡，硬給錯答案的比例」。越短越好。</p>
+        <ol class="rank bad">
+          {
+            honest.map(([who, model, , bad]) => (
+              <li>
+                <span class="name">{model} <small>{who}</small></span>
+                <span class="track"><i style={`width:${bad}%`} /></span>
+                <b>{Math.round(bad)}%</b>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="big">沒有一個是 0%。所以重要的內容一定要自己查一次。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>下次看到「拿下第一名」，先問三句</h2>
+        <ol class="ask">{aiBoardQuestions.map((q) => <li>{q}</li>)}</ol>
+        <p>沒有一個榜在考「它在你的專業上會不會講錯」。那個只有你能量。</p>
+        <p class="actions">
+          <a class="btn btn-primary" href={url("/courses/ai/")}>到課程首頁</a>
+          <a class="btn btn-quiet" href={url("/courses/ai/worksheet/")}>打開學習單</a>
+        </p>
+        <p class="note">
+          資料：<a href={aiIndexSource.url} lang="en">{aiIndexSource.name}</a>、
+          <a href="https://artificialanalysis.ai/indexes/healthcare-and-medical" lang="en">Healthcare &amp; Medical Index</a>、
+          <a href="https://artificialanalysis.ai/indexes/strategy-and-ops" lang="en">Strategy &amp; Ops Index</a>、
+          <a href="https://artificialanalysis.ai/evaluations/omniscience" lang="en">AA-Omniscience v1.1</a>，{aiLandscapeAsOf}查詢，分數四捨五入。這一頁由 Claude 協助整理，Claude 是榜上其中一家的模型，請自己點進去核對。
+        </p>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-rank]").forEach((box) => {
+    const items = [...box.querySelectorAll<HTMLElement>(".rank li")];
+    const list = box.querySelector(".rank")!;
+    const buttons = [...box.querySelectorAll<HTMLButtonElement>("[data-key]")];
+    buttons.forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const score = (li: HTMLElement) => Number(li.dataset[btn.dataset.key!]);
+        const max = Math.max(...items.map(score));
+        [...items].sort((a, b) => score(b) - score(a)).forEach((li) => {
+          list.append(li);
+          li.querySelector<HTMLElement>("i")!.style.width = `${(score(li) / max) * 100}%`;
+          li.querySelector("b")!.textContent = String(score(li));
+        });
+        buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        box.querySelector("[data-what-out]")!.textContent = btn.dataset.what!;
+      }),
+    );
+  });
+</script>
+
+<style>
+  .pre-top { padding-block: clamp(2rem, 6vw, 4rem) 1rem; }
+  .sub { margin: 0.6rem 0; font-size: clamp(1.25rem, 3vw, 1.8rem); line-height: 1.4; }
+  .asof { color: var(--red); font-weight: 700; }
+  .pre p, .terms dd { max-width: var(--measure); }
+  .pre h2 + * { margin-top: 1rem; }
+  .answers { list-style: none; margin: 0 0 1.2rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem; }
+  .answers li { display: grid; gap: 0.15rem; padding: 0.9rem 1.1rem; border: 2px solid var(--ink); border-radius: var(--wob-b); background: var(--card); }
+  .answers span, .answers small { color: var(--muted); font-size: 1rem; }
+  .answers b { color: var(--marker-deep); font-size: 1.5rem; line-height: 1.3; }
+  .terms { border-top: 2px solid var(--ink); }
+  .terms > div { display: grid; grid-template-columns: 8em minmax(0, 1fr); gap: 0.2rem 1.2rem; padding: 0.9rem 0; border-bottom: 1.5px solid var(--rule); }
+  .terms dt { font-weight: 700; }
+  .terms dd { margin: 0; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .tabs button { min-height: 44px; padding: 0.3rem 1.3rem; font: inherit; color: var(--ink); background: var(--card); border: 2px solid var(--ink); border-radius: 999px; cursor: pointer; }
+  .tabs button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+  .what { margin: 0.7rem 0; color: var(--muted); }
+  .rank { list-style: none; margin: 0.5rem 0 1rem; padding: 0; display: grid; gap: 0.45rem; }
+  .rank li { display: grid; grid-template-columns: 17em minmax(0, 1fr) 3em; gap: 0.8rem; align-items: center; line-height: 1.3; }
+  .rank small { color: var(--muted); font-size: 0.85em; }
+  .rank em { font-style: normal; font-size: 0.78em; padding: 0 0.35em; border: 1.5px solid var(--ink); border-radius: 4px; white-space: nowrap; }
+  .rank .track { height: 0.95em; }
+  .rank i { display: block; height: 100%; background: var(--blue); border-radius: 0 4px 4px 0; transition: width 0.3s var(--ease-out); }
+  .rank.bad i { background: var(--marker); }
+  .rank b { font-variant-numeric: tabular-nums; }
+  table { width: 100%; max-width: 46rem; border-collapse: collapse; }
+  th, td { padding: 0.6rem 0.5rem 0.6rem 0; text-align: left; vertical-align: top; border-bottom: 1.5px solid var(--ink); }
+  td b { display: block; color: var(--blue); }
+  .note { margin-top: 1rem; color: var(--muted); font-size: 0.95rem; }
+  .big { font-size: 1.3rem; font-weight: 700; }
+  .ask { margin: 0 0 1rem; padding-left: 1.4em; list-style: decimal; font-size: 1.3rem; line-height: 1.7; }
+  .ask li::marker { color: var(--blue); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.4rem; }
+  @media (max-width: 44rem) {
+    .rank li { grid-template-columns: minmax(0, 1fr) 3em; gap: 0.1rem 0.6rem; }
+    .rank .name { grid-column: 1 / -1; }
+    .rank .track { height: 0.75em; }
+    .terms > div { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { .rank i { transition: none; } }
+</style>
