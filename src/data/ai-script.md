@@ -84,9 +84,11 @@
 
 ### 投影片二：現在有哪些（6 分鐘，一家一頁加四頁比較）
 
-資料是 artificialanalysis.ai 的 Intelligence Index v5.0.1，2026 年 11 月 21 日查詢。它用 9 項測驗合成一個分數。
+資料是 artificialanalysis.ai 的 Intelligence Index v5.1，2026 年 12 月 22 日查詢。它用 9 項測驗合成一個分數。
 
-**先看一張：三家輪流領先，現在幾乎並列。** OpenAI、Anthropic、Google 三家最強模型的能力指數，2022 年 11 月到 2026 年 11 月（依 Artificial Analysis Progress Index v1 的圖描繪，約略值）。
+（11 月用的是 v5.0.1，官網寫明兩版分數不能直接比，所以不要說「某某比上個月退步」。想讓學員課前先看，給他們先備知識頁：`/courses/ai/models/`。）
+
+**先看一張：三家輪流領先，現在幾乎並列。** OpenAI、Anthropic、Google 三家最強模型的能力指數，2022 年 11 月到 2026 年 12 月（依 Artificial Analysis Progress Index v1 的圖描繪，約略值；10 月以後是 12 月 22 日新讀的）。
 
 > ChatGPT 剛出來的時候，OpenAI 一路領先，2023、2024 年別家都在追。2025 年 Google 和 Anthropic 追上來，到今年，三條線幾乎疊在一起，第一名幾週就換人。
 >
@@ -94,68 +96,78 @@
 
 **接著三頁：一家一頁。** 每頁上半是這一家的模型和綜合分數（淺色是讓它想最少時的分數，深色是想久一點多出來的；橘色是免費版用得到的），下半是知識題的答對率和「不會時硬答」的比例。
 
-- **OpenAI：GPT 家族（ChatGPT）**：GPT-6.2 Astra（最強）、GPT-6.2 Sol（付費版日常對話）、GPT-6 Luna（輕量，免費版）。
-  > 免費版和付費版差最多。Luna 不會的題目，將近八成會硬給答案，而且語氣一樣肯定。
-- **Anthropic：Claude 家族**：Fable 5.2（最強）、Opus 5.5（付費版預設）、Sonnet 5.5 與 Haiku 5.5（免費版可用）。
-  > 答對率三家最高，但不會時也常硬答。讓它想久一點，分數差很多，Sonnet 從 26 到 55。
-- **Google：Gemini 家族**：Gemini 4 Carbon（最高階方案）、Gemini 4 Neon（11 月新出）、Gemini 4 Hydrogen（免費版自動選用）。
-  > 三家裡最會說「不知道」，不會時硬答的比例最低。免費版和付費版差距最小。
+- **OpenAI：GPT 家族（ChatGPT）**：GPT-6.3 Astra（最強，付費版）、GPT-6.2 Sol（付費版日常對話）、GPT-6 Luna（輕量，免費版）。
+  > 免費版和付費版差最多，24 分對 61 分。Luna 不會的題目，將近八成會硬給答案，而且語氣一樣肯定。
+- **Anthropic：Claude 家族**：Opus 5.6（分數最高，付費版）、Fable 5.2（最貴，付費版也有額度限制）、Sonnet 5.6（免費版預設）、Haiku 5.5（免費版可用）。
+  > Opus 5.6 和 Sonnet 5.6 是 12 月 21 日才出的。Opus 想最少也有 59 分。不會的時候，大約三題還是有一題硬答。
+- **Google：Gemini 家族**：Gemini 4 Neon（中階以上方案）、Gemini 4 Carbon（最高階方案用得最多）、Gemini Helium（12 月 18 日新出，免費版自動選用）、Gemini 4 Hydrogen（免費版自動選用）。
+  > 三家裡最會說「不知道」，不會時硬答的比例都不到兩成。
 
 講完三家，收一句：「三家個性不一樣，但沒有一家是零錯誤。所以等一下第 2 輪，要由你來檢查。」
 
-（資料：artificialanalysis.ai 綜合分數與 AA-Omniscience v1.1，2026-11-21。誰在免費版，來自各家方案的二手整理，課前請看一次官方方案頁。）
+（資料：artificialanalysis.ai 綜合分數與 AA-Omniscience v1.1，2026-12-22。Claude、ChatGPT 免費版和 Gemini Helium 對過官方頁；Gemini 4 Hydrogen 在免費版是二手整理。課前請再看一次官方方案頁。）
 
-**再看全部：誰考得最好。** 13 個模型的綜合分數：
+**再看全部：誰考得最好。** 15 個模型的綜合分數：
 
 | 模型 | 公司 | 分數 |
 |---|---|---|
-| Claude Fable 5.2 | Anthropic | 65 |
-| GPT-6.2 Astra | OpenAI | 62 |
-| Gemini 4 Neon | Google | 61 |
-| Gemini 4 Carbon | Google | 60 |
-| Claude Opus 5.5 | Anthropic | 59 |
-| GPT-6.2 Sol | OpenAI | 57 |
-| Muse Wonder Full（沒有公開 API） | Meta | 50 |
-| Kimi K3.1 Pro（開放權重） | Moonshot | 46 |
-| Muse Wonder | Meta | 44 |
-| Qwen4 Max | 阿里巴巴 | 43 |
-| Grok 4.7 | xAI | 35 |
-| DeepSeek V4.1 Flash（開放權重） | DeepSeek | 33 |
-| GLM-5.3 | 智譜 | 32 |
+| Claude Opus 5.6 | Anthropic | 65 |
+| Claude Fable 5.2 | Anthropic | 62 |
+| GPT-6.3 Astra | OpenAI | 61 |
+| Claude Sonnet 5.6 | Anthropic | 59 |
+| Gemini 4 Neon | Google | 59 |
+| Gemini 4 Carbon | Google | 55 |
+| Gemini Helium | Google | 55 |
+| GPT-6.2 Sol | OpenAI | 54 |
+| Muse Wonder Full（沒有公開 API） | Meta | 46 |
+| Kimi K3.1 Pro（開放權重） | Moonshot | 43 |
+| Muse Wonder | Meta | 40 |
+| Qwen4 Max | 阿里巴巴 | 39 |
+| DeepSeek V4.1 Flash（開放權重） | DeepSeek | 38 |
+| GLM-5.4 | 智譜 | 37 |
+| Grok 4.7 | xAI | 34 |
 
 **可以這樣說：**
 
 > 四家大公司，加上馬斯克的 xAI、中國的幾家，還有可以自己下載的開放模型。
 >
-> 前六名差距很小，65 到 57。而且這張圖下個月就過時了：OpenAI 那兩個是上週一才出的，Google 的 Neon 是上週二出的。
+> 前五名差距很小，65 到 59。而且這張圖下個月就過時了：第一名的 Claude Opus 5.6 是 12 月 21 日才出的，GPT-6.3 Astra 是 12 月 11 日，Gemini Helium 是 12 月 18 日。
+>
+> 有人可能會問 GPT-Ada。OpenAI 12 月 21 日公布，目前只給受邀的企業，一般人用不到，這個榜也還沒有它。
 >
 > 淺藍色那兩條是開放權重，可以放在自己的機器上跑，資料不用送出去。分數還落後一截，但對醫院是有意義的差別。能不能用，還是看醫院的規定。
 
-**再一頁：分數高的，也比較貴。** 散點圖，橫軸是做一題的平均成本（美元，對數刻度），縱軸是綜合分數。每題成本由便宜到貴：DeepSeek V4.1 Flash 0.60、GPT-6.2 Sol 1.01、Qwen4 Max 3.27、Kimi K3.1 Pro 3.68、GPT-6.2 Astra 4.00、GLM-5.3 5.01、Gemini 4 Neon 6.44、Muse Wonder 6.95、Grok 4.7 7.77、Claude Opus 5.5 10.04、Claude Fable 5.2 26.54。橘色虛線連起「同樣的錢裡分數最高的」四個：DeepSeek、Sol、Astra、Fable。
+**再一頁：最貴的，不一定最強。** 散點圖，橫軸是做一題的平均成本（美元，對數刻度），縱軸是綜合分數。每題成本由便宜到貴：DeepSeek V4.1 Flash 0.97、GPT-6.2 Sol 1.14、Qwen4 Max 3.72、Gemini Helium 3.80、Kimi K3.1 Pro 4.59、GLM-5.4 6.62、Gemini 4 Neon 7.52、Muse Wonder 7.83、Claude Sonnet 5.6 7.89、GPT-6.3 Astra 8.06、Gemini 4 Carbon 8.80、Claude Opus 5.6 11.56、Grok 4.7 14.89、Claude Fable 5.2 32.63。橘色虛線連起「同樣的錢裡分數最高的」六個：DeepSeek、Sol、Helium、Neon、Astra、Opus。
 
-> 看橘線。GPT-6.2 Sol 做一題 1 美元，拿 57 分；Claude Fable 做一題 26.54 美元，拿 65 分。多 8 分，貴 26 倍。所以最強的不一定最適合你，看你要做什麼。
+> 看橘線。GPT-6.2 Sol 做一題大約 1 美元，拿 54 分；Claude Opus 5.6 做一題 11.56 美元，拿 65 分。多 11 分，貴 10 倍。最貴的 Claude Fable 5.2 一題 32.63 美元，反而只有 62 分。所以先看你要做什麼，再決定要不要花這個錢。
 >
-> 這是用 API 計費的成本，不是你們網頁版的月費。今天用網頁版，不會這樣算。
+> 這是用 API 計費、讓它想最久的成本，不是你們網頁版的月費。今天用網頁版，不會這樣算。
 
-**（醫療分數已併入「誰考得最好」那頁的「醫療」按鈕）** 同一個網站的 Healthcare & Medical Index，合成 5 項測驗（AA-Omniscience、AA-Briefcase、MLCR-AA、AutomationBench-AA、HLE-Diamond）。右邊小字是綜合分數：
+（補充，有人問再講：同一個模型想少一點會便宜很多。Opus 5.6 想最少時一題 1.44 美元，還有 59 分。）
 
-| 模型 | 醫療 | 綜合 |
-|---|---|---|
-| Claude Fable 5.2 | 65 | 65 |
-| Gemini 4 Neon | 60 | 61 |
-| Claude Opus 5.5 | 58 | 59 |
-| GPT-6.2 Astra | 57 | 62 |
-| Gemini 4 Carbon | 57 | 60 |
-| GPT-6.2 Sol | 53 | 57 |
-| Muse Wonder Full | 52 | 50 |
-| Kimi K3.1 Pro | 52 | 46 |
-| Muse Wonder | 49 | 44 |
-| Qwen4 Max | 48 | 43 |
-| Grok 4.7 | 47 | 35 |
-| DeepSeek V4.1 Flash | 41 | 33 |
-| GLM-5.3 | 39 | 32 |
+**（醫療和工作分數已併入「誰考得最好」那頁的「醫療」「工作」按鈕）** 同一個網站的 Healthcare & Medical Index，合成 5 項測驗（AA-Omniscience、AA-Briefcase、MLCR-AA、AutomationBench-AA、HLE-Diamond）。「工作」用的是 Strategy & Ops Index，考行政、營運、客服、整理資料這類工作：
 
-> 這是跟我們最有關的一份考卷：醫療。同一批模型，換成醫療的考卷，排名就變了。GPT-6.2 Astra 綜合第二，醫療掉到第四；Grok 綜合 35 分，醫療 47 分；Kimi 追上 Meta 最大的那個。
+| 模型 | 醫療 | 工作 | 綜合 |
+|---|---|---|---|
+| Claude Opus 5.6 | 70 | 74 | 65 |
+| Claude Fable 5.2 | 66 | 71 | 62 |
+| Claude Sonnet 5.6 | 63 | 68 | 59 |
+| Gemini 4 Neon | 62 | 68 | 59 |
+| Gemini Helium | 59 | 66 | 55 |
+| GPT-6.3 Astra | 58 | 65 | 61 |
+| Gemini 4 Carbon | 55 | 62 | 55 |
+| GPT-6.2 Sol | 53 | 59 | 54 |
+| Muse Wonder Full | 50 | 56 | 46 |
+| Kimi K3.1 Pro | 49 | 58 | 43 |
+| Qwen4 Max | 47 | 58 | 39 |
+| Grok 4.7 | 46 | 58 | 34 |
+| Muse Wonder | 46 | 50 | 40 |
+| DeepSeek V4.1 Flash | 43 | 55 | 38 |
+| GLM-5.4 | 42 | 50 | 37 |
+
+> 這是跟我們最有關的一份考卷：醫療。同一批模型，換成醫療的考卷，排名就變了。第一名還是 Claude Opus 5.6，但 GPT-6.3 Astra 綜合第三，醫療掉到第六；Grok 綜合最後一名 34 分，醫療有 46 分。
+>
+> 再按「工作」，第一、二名都是 Claude，第三名 Claude Sonnet 5.6 和 Gemini 4 Neon 同樣 68 分。
 >
 > 所以看排行榜，先看它考什麼。而且分數再高，也不代表它在你的病房不會講錯，那要你自己查。這就是等一下第 2 輪要做的事。
 
@@ -163,9 +175,9 @@
 
 ### 這份簡報可以操作的地方（課前先試一次）
 
-- **誰考得最好**：按「醫療」，長條會重新排序，現場示範「換一份考卷，排名就變」。
+- **誰考得最好**：按「醫療」或「工作」，長條會重新排序，現場示範「換一份考卷，排名就變」。
 - **三家家族頁**：按「想最少／想最久」，看長條縮短、拉長。
-- **分數高的，也比較貴**：拖預算滑桿，看同樣的錢能買到的最高分。
+- **最貴的，不一定最強**：拖預算滑桿，看同樣的錢能買到的最高分。
 - **第 1 輪「現場組一次」**：在四個空格現場打字，問法即時組好，按「複製」貼進 AI。
 - **第 2 輪「先練習：哪一句有問題？」**：請學員說哪一句有問題，再點開看答案。最後點開「有沒有漏掉的」。
 - **第 3 輪「直接翻翻看」**：簡報嵌在頁面裡，點一下就能翻。
@@ -182,7 +194,7 @@
 
 **可以這樣說：**
 
-> 你會常常看到「某某模型拿下第一名」。我查了這個月的榜。真人盲測投票的榜，第一名是 Google。綜合考試分數的榜，第一名是 Anthropic。兩個都是真的，因為它們量的東西不一樣。
+> 你會常常看到「某某模型拿下第一名」。我查了這個月的榜。真人盲測投票的榜，第一名是 OpenAI。綜合考試分數的榜，第一名是 Anthropic。兩個都是真的，因為它們量的東西不一樣。
 >
 > 所以看到第一名，問三個問題。量的是什麼：真人覺得哪個回答比較順，和考試考幾分，是兩回事。誰量的：廠商自己報的，和別人測的，可信度不同。什麼時候量的：兩個月前的榜已經是舊聞。
 >
