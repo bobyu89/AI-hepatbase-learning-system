@@ -190,11 +190,15 @@ export * from "./ai-models";
 /** 第 3 輪後面的數字。Gallup／Walton Family Foundation 2025，美國中小學教師約 2,000 多位。 */
 export const aiPolicyStats = {
   bars: [
-    ["這學年用過 AI 的老師", 60],
+    ["2024–25 學年用過 AI 的老師", 60],
     ["學校有 AI 規定的老師", 19],
   ] as [string, number][],
+  // 同一份 2025 年調查，兩個數字在不同頁：60% 在 Gallup，19% 在 Walton。
   source: "Gallup／Walton Family Foundation，2025 年美國中小學教師調查",
-  url: "https://news.gallup.com/poll/715364/teachers-using-say-frees-time-matters-most.aspx",
+  links: [
+    ["60%", "https://news.gallup.com/poll/691967/three-teachers-weekly-saving-six-weeks-year.aspx"],
+    ["19%", "https://www.waltonfamilyfoundation.org/the-ai-dividend-new-survey-shows-ai-is-helping-teachers-reclaim-valuable-time"],
+  ] as [string, string][],
   quote: "把它當思考的夥伴，不要當思考的替代品。",
   quoteSource: "一位大學教師，引自 Anthropic 2025 年 8 月的教育報告",
 };
@@ -374,12 +378,12 @@ export const aiRoundPages: Record<number, RoundPage[]> = {
       title: "第二次：開新對話，你多說明四件事",
       timer: 5,
       type: ["你照這個格式打", "我是＿＿。請幫我＿＿，給＿＿用（他們的情況是＿＿）。要＿＿（長度、格式）。不要＿＿。"],
-      note: "四件事：你是誰、給誰用、要什麼格式、不要什麼。每一題的完整範例在學習單第 2 頁。開新對話，是為了讓 AI 不受第一次的影響。",
+      note: "四件事：你是誰、給誰用、要什麼格式、不要什麼。每一題的完整範例：紙本學習單第 2 頁；網頁版選好題目，按「看這一題的完整範例」。開新對話，是為了讓 AI 不受第一次的影響。",
     },
     {
-      title: "現場組一次：四個空格填起來",
+      title: "現場組一次：把空格填起來",
       builder: true,
-      note: "講師示範：填好四格，問法就組好了，按「複製」貼進 AI。這一頁本身就是 HTML，簡報裡可以直接操作。",
+      note: "講師示範：填好五格，問法就組好了，按「複製問法」貼進 AI。這一頁本身就是 HTML，簡報裡可以直接操作。",
     },
     {
       title: "把兩次的回答並排",
@@ -450,7 +454,7 @@ export const aiRoundPages: Record<number, RoundPage[]> = {
     {
       title: "先挑一個風格",
       styles: true,
-      note: "風格句在學習單第 3 頁。想更像：下載範本檔附給 AI，寫「照附件範本的版型、配色和字體」。",
+      note: "風格句：紙本學習單第 3 頁；網頁版挑好風格會自動放進去。想更像：下載範本檔附給 AI，寫「照附件範本的版型、配色和字體」。",
     },
     {
       title: "你請 AI 做簡報",
@@ -458,7 +462,7 @@ export const aiRoundPages: Record<number, RoundPage[]> = {
         "在同一個對話裡，你照這個格式打",
         "請把＿＿做成一份 HTML 簡報，給＿＿看。只用一個 HTML 檔，所有程式寫在同一個檔案裡。一頁一個重點，字要大，按鍵盤左右鍵可以換頁。用手機直著看時，改成一頁一頁往下捲動，字也要夠大。內容只能用剛剛修改好的版本，不要加新的資訊。風格：＿＿。請給我完整的程式碼。",
       ],
-      note: "第一句換成你那一題的（學習單第 2 頁）；「風格」貼你挑的那一句（學習單第 3 頁）。在同一個對話裡打，AI 才看得到你修改好的版本。",
+      note: "第一句換成你那一題的（紙本第 2 頁）；「風格」貼你挑的那一句（紙本第 3 頁）。用網頁版學習單，選好題目和風格就會組好。在同一個對話裡打，AI 才看得到你修改好的版本。",
     },
     {
       title: "你把簡報存成檔案，打開",

@@ -206,4 +206,6 @@ export const aiBoards: [string, string, string][] = [
   ["真人盲測投票", "人覺得哪個回答比較好", "OpenAI"],
   ["綜合考試分數", "一組固定題目考幾分", "Anthropic"],
 ];
+/** 投票榜的第一名是哪一天查的。arena.ai 擋自動讀取，用瀏覽器或搜尋確認。 */
+export const aiVoteAsOf = "2026 年 12 月 21 日";
 export const aiBoardQuestions = ["量的是什麼？", "誰量的？", "什麼時候量的？"];
