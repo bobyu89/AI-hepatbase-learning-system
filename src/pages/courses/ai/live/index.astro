@@ -18,6 +18,7 @@ import {
   aiHalluc,
   aiBoards,
   aiBoardQuestions,
+  aiVoteAsOf,
   aiPolicyStats,
   aiNames,
   aiAgenda,
@@ -346,6 +347,7 @@ const yearTicks: [number, string][] = [[2, "2023"], [14, "2024"], [26, "2025"], 
           {aiBoardQuestions.map((q) => <li>{q}</li>)}
         </ol>
         <p class="take">沒有一個榜在量「它在你的專業上會不會講錯」。那個只有你能量。</p>
+        <p class="src">資料：<a href="https://arena.ai/leaderboard/chat/text" lang="en">arena.ai</a>（投票，{aiVoteAsOf}）、<a href={aiIndexSource.url} lang="en">artificialanalysis.ai</a>（考試，{aiLandscapeAsOf}）。</p>
       </div>
     </section>
 
@@ -408,7 +410,7 @@ const yearTicks: [number, string][] = [[2, "2023"], [14, "2024"], [26, "2025"], 
             ))
           }
         </ol>
-        <p class="warn">選你最熟的那一題，等一下你要當它的考官。每一題的兩種問法都在學習單第 2 頁。</p>
+        <p class="warn">選你最熟的那一題，等一下你要當它的考官。每一題的兩種問法：紙本學習單第 2 頁；網頁版選好題目就會出現。</p>
       </div>
     </section>
 
@@ -615,7 +617,7 @@ const yearTicks: [number, string][] = [[2, "2023"], [14, "2024"], [26, "2025"], 
           <footer>{aiPolicyStats.quoteSource}</footer>
         </blockquote>
         <p class="src">
-          <a href={aiPolicyStats.url}>{aiPolicyStats.source}</a>。這是美國中小學的情況。
+          {aiPolicyStats.source}（{aiPolicyStats.links.map(([label, url], i) => <>{i > 0 && "、"}<a href={url}>{label} 的出處</a></>)}）。這是美國中小學的情況。
         </p>
       </div>
     </section>

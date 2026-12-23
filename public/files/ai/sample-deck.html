@@ -19,13 +19,22 @@
   .box { background: var(--soft); border-radius: 16px; padding: 0.6em 0.9em; margin-top: 0.6em; }
   .foot { position: fixed; bottom: 2vh; right: 3vw; font-size: 1rem; opacity: 0.6; }
   .note { font-size: clamp(0.9rem, 2vw, 1.2rem); opacity: 0.75; margin-top: 1.5em; }
+  /* 手機直著看：七頁全部顯示，一頁一頁往下捲 */
+  .tall { display: none; }
+  @media (orientation: portrait) and (max-width: 700px) {
+    .slide, .slide.on { display: flex; height: auto; min-height: 100vh; min-height: 100svh; }
+    .slide + .slide { border-top: 1px solid var(--soft); }
+    .note { font-size: 1rem; }
+    .foot, .wide { display: none; }
+    .tall { display: inline; }
+  }
 </style>
 </head>
 <body>
 <section class="slide on">
   <h1>在家防跌，五件事</h1>
   <p>給家裡的長輩，和陪伴他們的家人</p>
-  <p class="note">示範用的簡報。用鍵盤左右鍵，或點畫面右半邊、左半邊換頁。內容是一般的居家安全建議，不能取代醫護人員對個人的評估。</p>
+  <p class="note">示範用的簡報。<span class="wide">用鍵盤左右鍵，或點畫面右半邊、左半邊換頁。</span><span class="tall">往下滑，看下一頁。</span>內容是一般的居家安全建議，不能取代醫護人員對個人的評估。</p>
 </section>
 <section class="slide">
   <p class="num">第 1 件</p>
@@ -79,16 +88,18 @@
 <div class="foot" id="count"></div>
 <script>
   var slides = document.querySelectorAll(".slide"), i = 0, count = document.getElementById("count");
+  var tall = matchMedia("(orientation: portrait) and (max-width: 700px)");
   function show(n) {
     i = Math.max(0, Math.min(slides.length - 1, n));
     slides.forEach(function (s, k) { s.classList.toggle("on", k === i); });
     count.textContent = (i + 1) + " / " + slides.length;
   }
   document.addEventListener("keydown", function (e) {
+    if (tall.matches) return;
     if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") show(i + 1);
     if (e.key === "ArrowLeft" || e.key === "PageUp") show(i - 1);
   });
-  document.addEventListener("click", function (e) { show(e.clientX > innerWidth / 2 ? i + 1 : i - 1); });
+  document.addEventListener("click", function (e) { if (!tall.matches) show(e.clientX > innerWidth / 2 ? i + 1 : i - 1); });
   show(0);
 </script>
 </body>

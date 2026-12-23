@@ -178,7 +178,7 @@
 - **誰考得最好**：按「醫療」或「工作」，長條會重新排序，現場示範「換一份考卷，排名就變」。
 - **三家家族頁**：按「想最少／想最久」，看長條縮短、拉長。
 - **最貴的，不一定最強**：拖預算滑桿，看同樣的錢能買到的最高分。
-- **第 1 輪「現場組一次」**：在四個空格現場打字，問法即時組好，按「複製」貼進 AI。
+- **第 1 輪「現場組一次」**：在五個空格現場打字，問法即時組好，按「複製問法」貼進 AI。
 - **第 2 輪「先練習：哪一句有問題？」**：請學員說哪一句有問題，再點開看答案。最後點開「有沒有漏掉的」。
 - **第 3 輪「直接翻翻看」**：簡報嵌在頁面裡，點一下就能翻。
 - **動手的頁面右上角有計時器**：按 ▶ 開始，時間到會變橘色。
@@ -569,7 +569,7 @@
 ## 資料出處
 
 - HEPI／Kortext（2025）。Student Generative AI Survey 2025。https://www.hepi.ac.uk/reports/student-generative-ai-survey-2025/
-- Gallup／Walton Family Foundation（2025）。教師使用 AI 調查。https://news.gallup.com/poll/715364/teachers-using-say-frees-time-matters-most.aspx
+- Gallup／Walton Family Foundation（2025）。教師使用 AI 調查。60%（2024–25 學年用過 AI）：https://news.gallup.com/poll/691967/three-teachers-weekly-saving-six-weeks-year.aspx ；19%（學校有 AI 規定）：https://www.waltonfamilyfoundation.org/the-ai-dividend-new-survey-shows-ai-is-helping-teachers-reclaim-valuable-time
 - Anthropic（2025）。Anthropic Education Report: How educators use Claude。https://www.anthropic.com/research/anthropic-education-report-how-educators-use-claude
 - IBM（2026）。What Is Loop Engineering? https://www.ibm.com/think/topics/loop-engineering
 - 模型排名：arena.ai（真人盲測投票）、artificialanalysis.ai（綜合指數）。上課前一天重新查詢。
